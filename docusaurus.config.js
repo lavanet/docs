@@ -3,7 +3,6 @@
 
 const lightCodeTheme = require("prism-react-renderer/themes/github");
 const darkCodeTheme = require("prism-react-renderer/themes/dracula");
-const webpack = require('webpack');
 require("dotenv").config();
 
 /** @type {import('@docusaurus/types').Config} */
@@ -13,7 +12,6 @@ const config = {
   url: "https://docs.lavanet.xyz",
   baseUrl: "/",
   onBrokenLinks: "warn",
-  onBrokenMarkdownLinks: "warn",
   favicon: "img/favicon.ico",
   organizationName: "lavanet",
   projectName: "docs",
@@ -99,6 +97,16 @@ const config = {
       { apiKey: "DQPhWiY1Diy8ywBu7fXgqLyii8HR3cXD" },
     ],
     "docusaurus-plugin-hotjar",
+    function redocServerDebug() {
+      return {
+        name: "redoc-server-debug",
+        configureWebpack(_config, isServer) {
+          // Redoc replaces process.env.DEBUG at compile time. The Node debug
+          // implementation writes to it, so load debug directly during SSG.
+          return isServer ? { externals: { debug: "commonjs debug" } } : {};
+        },
+      };
+    },
     async function myPlugin() {
       return {
         name: "docusaurus-tailwindcss",
@@ -109,23 +117,9 @@ const config = {
         },
       };
     },
-    async function customPlugin() {
-      return {
-        name: 'custom-plugin',
-        configureWebpack() {
-          return {
-            plugins: [
-              new webpack.DefinePlugin({
-                'process.env.DEBUG': 'process.env.DEBUG',
-              })
-            ]
-          }
-        },
-      }
-    }
   ],
 
-  markdown: { mermaid: true },
+  markdown: { mermaid: true, hooks: { onBrokenMarkdownLinks: "warn" } },
   themes: ["@docusaurus/theme-mermaid"],
 
   themeConfig:

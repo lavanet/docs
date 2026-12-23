@@ -1,7 +1,9 @@
 {
   // This file is not used in compilation. It is here just for a nice editor experience.
-  "extends": "@tsconfig/docusaurus/tsconfig.json",
+  "extends": "@docusaurus/tsconfig",
+  "exclude": ["node_modules", "build", ".docusaurus"],
   "compilerOptions": {
-    "baseUrl": "."
+    "baseUrl": ".",
+    "types": ["node", "@docusaurus/module-type-aliases", "@docusaurus/theme-classic"]
   }
 }
