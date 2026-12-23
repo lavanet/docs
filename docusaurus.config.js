@@ -3,7 +3,6 @@
 
 const lightCodeTheme = require("prism-react-renderer/themes/github");
 const darkCodeTheme = require("prism-react-renderer/themes/dracula");
-const webpack = require('webpack');
 require("dotenv").config();
 
 /** @type {import('@docusaurus/types').Config} */
@@ -109,20 +108,6 @@ const config = {
         },
       };
     },
-    async function customPlugin() {
-      return {
-        name: 'custom-plugin',
-        configureWebpack() {
-          return {
-            plugins: [
-              new webpack.DefinePlugin({
-                'process.env.DEBUG': 'process.env.DEBUG',
-              })
-            ]
-          }
-        },
-      }
-    }
   ],
 
   markdown: { mermaid: true },
